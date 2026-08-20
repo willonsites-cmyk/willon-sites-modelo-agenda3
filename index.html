@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espaço Mente Serena — Clínica de Psicologia & Desenvolvimento Humano</title>
+<meta name="description" content="Atendimento em psicologia presencial e online, com escuta ética e abordagens baseadas em evidências científicas.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sora: ['Sora', 'sans-serif'],
+          inter: ['Inter', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; }
+  h1, h2, h3, h4, .font-display { font-family: 'Sora', sans-serif; }
+
+  /* Textura pontilhada sutil, usada como assinatura visual em toda a página */
+  .dots-field {
+    background-image: radial-gradient(rgba(5, 150, 105, 0.28) 1.4px, transparent 1.4px);
+    background-size: 22px 22px;
+  }
+  .dots-field-light {
+    background-image: radial-gradient(rgba(15, 23, 42, 0.14) 1.3px, transparent 1.3px);
+    background-size: 20px 20px;
+  }
+  .dots-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+    mask-image: linear-gradient(to bottom, black, transparent);
+  }
+  .dots-fade-r {
+    -webkit-mask-image: linear-gradient(to right, black, transparent);
+    mask-image: linear-gradient(to right, black, transparent);
+  }
+
+  /* Respiração: elemento assinatura por trás do retrato do hero, remetendo a um exercício de respiração guiada */
+  @keyframes breathe {
+    0%, 100% { transform: scale(0.93); opacity: 0.45; }
+    50% { transform: scale(1.06); opacity: 0.85; }
+  }
+  .breathing-glow {
+    animation: breathe 5.2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  .animate-float { animation: float 4.8s ease-in-out infinite; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; }
+  .reveal.is-visible { animation: fadeUp 0.7s ease-out forwards; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float, .breathing-glow { animation: none !important; }
+    .reveal { opacity: 1 !important; animation: none !important; transform: none !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid #059669;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .organic-frame {
+    border-radius: 58% 42% 61% 39% / 45% 56% 44% 55%;
+  }
+</style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+<!-- ============ PREVIEW RIBBON ============ -->
+<div id="preview-ribbon" class="sticky top-0 z-[60] bg-slate-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+    <p class="text-[11px] sm:text-sm text-slate-300 leading-snug">
+      Você está visualizando o <span class="text-white font-medium">Modelo Psicologia &amp; Terapia</span> da Willon Sites
+    </p>
+    <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Quero%20o%20site%20Modelo%20Psicologia"
+       target="_blank" rel="noopener"
+       class="shrink-0 inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full transition-colors">
+      Quero este site
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header" class="sticky top-[41px] z-50 bg-slate-50/80 backdrop-blur-md border-b border-emerald-900/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-[72px]">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c-4.2 3.6-7.3 7.4-7.3 11.4a7.3 7.3 0 0 0 14.6 0C19.3 10.4 16.2 6.6 12 3z"/>
+            <path d="M12 8v11"/>
+          </svg>
+        </span>
+        <span class="font-display font-semibold text-lg text-slate-800">Mente Serena</span>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#sobre" class="hover:text-emerald-700 transition-colors">Sobre Nós</a>
+        <a href="#especialidades" class="hover:text-emerald-700 transition-colors">Especialidades</a>
+        <a href="#online" class="hover:text-emerald-700 transition-colors">Atendimento Online</a>
+        <a href="#como-funciona" class="hover:text-emerald-700 transition-colors">Como Funciona</a>
+        <a href="#contato" class="hover:text-emerald-700 transition-colors">Contato</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20sess%C3%A3o%20de%20terapia."
+           target="_blank" rel="noopener"
+           class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors shadow-sm shadow-emerald-900/10">
+          Agendar Sessão
+        </a>
+
+        <!-- Botão menu mobile -->
+        <button id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 text-slate-700">
+          <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Painel mobile -->
+  <div id="mobile-panel" class="hidden lg:hidden border-t border-emerald-900/5 bg-slate-50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-1 text-sm font-medium text-slate-700">
+      <a href="#sobre" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-emerald-50">Sobre Nós</a>
+      <a href="#especialidades" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-emerald-50">Especialidades</a>
+      <a href="#online" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-emerald-50">Atendimento Online</a>
+      <a href="#como-funciona" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-emerald-50">Como Funciona</a>
+      <a href="#contato" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-emerald-50">Contato</a>
+      <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20sess%C3%A3o%20de%20terapia."
+         target="_blank" rel="noopener"
+         class="mt-2 text-center bg-emerald-600 text-white font-semibold px-5 py-3 rounded-full">
+        Agendar Sessão
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 dots-field dots-fade-b opacity-60 pointer-events-none"></div>
+  <div class="absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-emerald-100/60 blur-3xl pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-20 grid lg:grid-cols-2 gap-14 items-center">
+
+    <!-- Coluna texto -->
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-100 text-emerald-700 text-xs sm:text-sm font-medium px-4 py-2 rounded-full">
+        🌿 Atendimento Presencial &amp; Online em Todo o Brasil
+      </span>
+
+      <h1 class="font-display font-bold text-4xl sm:text-5xl leading-[1.15] text-slate-800 mt-6">
+        Um espaço seguro para você cuidar da sua mente e reencontrar o equilíbrio.
+      </h1>
+
+      <p class="text-slate-600 text-base sm:text-lg leading-relaxed mt-6 max-w-xl">
+        Aqui você encontra escuta verdadeira, sem julgamentos, com uma abordagem que une o rigor da ciência à sensibilidade do cuidado humano. Trabalhamos com Terapia Cognitivo Comportamental e Psicanálise, sempre respeitando o seu tempo e a sua história.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row gap-3.5">
+        <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20minha%20primeira%20consulta."
+           target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-7 py-3.5 rounded-full transition-colors shadow-md shadow-emerald-900/10">
+          Agendar Primeira Consulta
+        </a>
+        <a href="#especialidades"
+           class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-700 font-semibold px-7 py-3.5 rounded-full border border-slate-200 transition-colors">
+          Conhecer Áreas de Atuação
+        </a>
+      </div>
+
+      <div class="mt-10 flex items-center gap-6 text-sm text-slate-500">
+        <div class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2C20 17.5 12 22 12 22z"/><circle cx="12" cy="10" r="3"/></svg>
+          CRP Ativo
+        </div>
+        <div class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg>
+          Sigilo garantido
+        </div>
+      </div>
+    </div>
+
+    <!-- Coluna imagem -->
+    <div class="relative reveal mx-auto w-full max-w-md">
+      <div class="relative aspect-[4/5]">
+        <!-- glow de respiração, assinatura visual da página -->
+        <div class="breathing-glow absolute inset-0 rounded-full bg-gradient-to-br from-emerald-300/50 via-teal-200/40 to-amber-200/30 blur-2xl"></div>
+
+        <!-- anel pontilhado -->
+        <div class="absolute -inset-3 rounded-full border-2 border-dashed border-emerald-300/70"></div>
+
+        <!-- foto -->
+        <div class="relative w-full h-full rounded-full overflow-hidden border-[6px] border-white shadow-2xl shadow-emerald-900/10">
+          <img src="https://images.unsplash.com/photo-1758273240631-59d44c8f5b66?q=80&w=1000&auto=format&fit=crop"
+               alt="Psicóloga acolhendo uma paciente em um consultório claro e tranquilo"
+               class="w-full h-full object-cover">
+        </div>
+
+        <!-- card flutuante -->
+        <div class="animate-float absolute -bottom-6 -left-4 sm:-left-10 bg-white rounded-2xl shadow-xl shadow-slate-900/10 border border-slate-100 px-5 py-4 max-w-[240px]">
+          <p class="font-display font-bold text-emerald-700 text-lg leading-none">+1.200</p>
+          <p class="text-slate-700 text-sm font-medium mt-1.5">vidas transformadas</p>
+          <p class="text-slate-400 text-xs mt-1.5 leading-snug">Sigilo e Ética Profissional · CRP Ativo</p>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-emerald-700/60 italic mt-10">respire fundo, você está em um espaço seguro</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SOBRE NÓS ============ -->
+<section id="sobre" class="relative py-20 sm:py-24 bg-white">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+    <span class="text-emerald-600 text-sm font-semibold tracking-wide uppercase">Sobre Nós</span>
+    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-3">Cuidado que começa pela escuta</h2>
+    <p class="text-slate-600 leading-relaxed mt-5 max-w-2xl mx-auto">
+      O Espaço Mente Serena nasceu do desejo de oferecer um lugar tranquilo para quem busca entender melhor os próprios sentimentos e construir uma vida mais leve. Cada pessoa é recebida com respeito, paciência e sigilo absoluto, dentro de um processo conduzido com responsabilidade científica e muito cuidado humano.
+    </p>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 mt-14 grid sm:grid-cols-3 gap-6">
+    <div class="reveal bg-emerald-50/50 rounded-3xl p-7 border border-emerald-100/70">
+      <span class="w-11 h-11 rounded-full bg-amber-500/15 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg>
+      </span>
+      <h3 class="font-display font-semibold text-slate-800 mt-4">Sigilo e ética</h3>
+      <p class="text-slate-600 text-sm leading-relaxed mt-2">Todo atendimento segue o Código de Ética Profissional do Psicólogo, com confidencialidade absoluta.</p>
+    </div>
+    <div class="reveal bg-emerald-50/50 rounded-3xl p-7 border border-emerald-100/70">
+      <span class="w-11 h-11 rounded-full bg-amber-500/15 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </span>
+      <h3 class="font-display font-semibold text-slate-800 mt-4">Escuta sem julgamentos</h3>
+      <p class="text-slate-600 text-sm leading-relaxed mt-2">Você é ouvido com atenção genuína, em um espaço livre de rótulos e comparações.</p>
+    </div>
+    <div class="reveal bg-emerald-50/50 rounded-3xl p-7 border border-emerald-100/70">
+      <span class="w-11 h-11 rounded-full bg-amber-500/15 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </span>
+      <h3 class="font-display font-semibold text-slate-800 mt-4">Base científica</h3>
+      <p class="text-slate-600 text-sm leading-relaxed mt-2">As sessões seguem abordagens reconhecidas, como a Terapia Cognitivo Comportamental e a Psicanálise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESPECIALIDADES ============ -->
+<section id="especialidades" class="relative py-20 sm:py-24 bg-slate-50">
+  <div class="absolute inset-0 dots-field opacity-40 pointer-events-none"></div>
+
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-emerald-600 text-sm font-semibold tracking-wide uppercase">Especialidades Terapêuticas</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-3">Um cuidado pensado para cada momento da sua vida</h2>
+      <p class="text-slate-600 leading-relaxed mt-4">Cada pessoa carrega uma história diferente. Por isso, oferecemos abordagens específicas para diferentes fases e desafios.</p>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Card 1 -->
+      <div class="reveal group bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+        <div class="relative h-44 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1758273241086-f3585ef8c2f8?q=80&w=800&auto=format&fit=crop" alt="Psicóloga ouvindo atentamente uma paciente durante sessão individual" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute -bottom-5 left-5 w-11 h-11 rounded-full bg-amber-500 shadow-md flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </span>
+        </div>
+        <div class="p-6 pt-8 flex flex-col flex-1">
+          <h3 class="font-display font-semibold text-slate-800">Terapia Individual</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mt-2 flex-1">Um espaço só seu para lidar com ansiedade, estresse e esgotamento, no seu ritmo e com total privacidade.</p>
+          <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20a%20Terapia%20Individual%20para%20ansiedade%2C%20estresse%20e%20burnout." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-700 text-sm font-semibold mt-5 hover:gap-2.5 transition-all">
+            Saber mais no WhatsApp
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="reveal group bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+        <div class="relative h-44 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1604881991720-f91add269bed?q=80&w=800&auto=format&fit=crop" alt="Duas mãos se apoiando com carinho sobre uma mesa, representando terapia de casal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute -bottom-5 left-5 w-11 h-11 rounded-full bg-amber-500 shadow-md flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+        </div>
+        <div class="p-6 pt-8 flex flex-col flex-1">
+          <h3 class="font-display font-semibold text-slate-800">Terapia de Casal</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mt-2 flex-1">Sessões conduzidas para fortalecer a comunicação, resolver conflitos e reconstruir a conexão entre vocês.</p>
+          <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20a%20Terapia%20de%20Casal." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-700 text-sm font-semibold mt-5 hover:gap-2.5 transition-all">
+            Saber mais no WhatsApp
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="reveal group bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+        <div class="relative h-44 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1758874384555-37d50c0ee81a?q=80&w=800&auto=format&fit=crop" alt="Jovem organizando anotações sobre planejamento de carreira" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute -bottom-5 left-5 w-11 h-11 rounded-full bg-amber-500 shadow-md flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>
+          </span>
+        </div>
+        <div class="p-6 pt-8 flex flex-col flex-1">
+          <h3 class="font-display font-semibold text-slate-800">Orientação Vocacional</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mt-2 flex-1">Apoio para jovens e adultos que precisam decidir sobre carreira, com mais clareza e menos ansiedade.</p>
+          <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20a%20Orienta%C3%A7%C3%A3o%20Vocacional." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-700 text-sm font-semibold mt-5 hover:gap-2.5 transition-all">
+            Saber mais no WhatsApp
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="reveal group bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+        <div class="relative h-44 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1532330393533-443990a51d10?q=80&w=800&auto=format&fit=crop" alt="Criança brincando com brinquedos coloridos sobre uma mesa de madeira" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute -bottom-5 left-5 w-11 h-11 rounded-full bg-amber-500 shadow-md flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </span>
+        </div>
+        <div class="p-6 pt-8 flex flex-col flex-1">
+          <h3 class="font-display font-semibold text-slate-800">Terapia para Crianças e Adolescentes</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mt-2 flex-1">Acompanhamento sensível ao desenvolvimento infantil, ajudando famílias a compreender e apoiar seus filhos.</p>
+          <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20a%20Terapia%20para%20Crian%C3%A7as%20e%20Adolescentes." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-700 text-sm font-semibold mt-5 hover:gap-2.5 transition-all">
+            Saber mais no WhatsApp
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ ATENDIMENTO ONLINE ============ -->
+<section id="online" class="py-20 sm:py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal">
+      <span class="text-emerald-600 text-sm font-semibold tracking-wide uppercase">Atendimento Online</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-3">O mesmo cuidado, onde quer que você esteja</h2>
+      <p class="text-slate-600 leading-relaxed mt-5">
+        Atendemos pacientes de todo o Brasil por videochamada, com a mesma qualidade clínica e o mesmo sigilo das sessões presenciais. Você escolhe o ambiente em que se sente mais confortável para se abrir.
+      </p>
+      <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20sess%C3%A3o%20online."
+         target="_blank" rel="noopener"
+         class="inline-flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold px-7 py-3.5 rounded-full transition-colors mt-8 shadow-md shadow-teal-900/10">
+        Agendar Sessão Online
+      </a>
+    </div>
+
+    <div class="reveal grid grid-cols-2 gap-4">
+      <div class="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <p class="text-slate-700 text-sm font-medium mt-3">Plataforma segura e criptografada</p>
+      </div>
+      <div class="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <p class="text-slate-700 text-sm font-medium mt-3">Flexibilidade de horários</p>
+      </div>
+      <div class="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <p class="text-slate-700 text-sm font-medium mt-3">Sem deslocamento, sem perda de tempo</p>
+      </div>
+      <div class="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        <p class="text-slate-700 text-sm font-medium mt-3">Atendimento em todo o Brasil</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section id="como-funciona" class="py-20 sm:py-24 bg-slate-50">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-emerald-600 text-sm font-semibold tracking-wide uppercase">Como Funciona</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-3">Um caminho simples para começar a cuidar de você</h2>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-3 gap-8">
+      <div class="reveal text-center sm:text-left">
+        <span class="font-display text-4xl font-bold text-emerald-200">01</span>
+        <h3 class="font-display font-semibold text-slate-800 mt-2">Primeiro contato</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mt-2">Você entra em contato pelo WhatsApp e conta um pouco sobre o que está sentindo. Sem compromisso, sem pressa.</p>
+      </div>
+      <div class="reveal text-center sm:text-left">
+        <span class="font-display text-4xl font-bold text-emerald-200">02</span>
+        <h3 class="font-display font-semibold text-slate-800 mt-2">Sessão de acolhimento</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mt-2">Na primeira consulta, conversamos sobre a sua história, seus objetivos e como podemos caminhar juntos.</p>
+      </div>
+      <div class="reveal text-center sm:text-left">
+        <span class="font-display text-4xl font-bold text-emerald-200">03</span>
+        <h3 class="font-display font-semibold text-slate-800 mt-2">Acompanhamento contínuo</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mt-2">As sessões seguem com regularidade, respeitando o seu tempo de elaboração e revendo o progresso sempre que necessário.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section class="relative bg-emerald-700 overflow-hidden">
+  <svg class="absolute top-0 left-0 w-full text-slate-50" viewBox="0 0 1440 80" preserveAspectRatio="none" style="height:60px;"><path fill="currentColor" d="M0,64L80,58.7C160,53,320,43,480,42.7C640,43,800,53,960,53.3C1120,53,1280,43,1360,37.3L1440,32L1440,0L0,0Z"></path></svg>
+
+  <div class="relative max-w-5xl mx-auto px-4 sm:px-6 pt-20 pb-24">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-amber-300 text-sm font-semibold tracking-wide uppercase">Depoimentos</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">Histórias de quem encontrou um novo caminho</h2>
+      <p class="text-emerald-100/80 text-sm mt-4 italic">Relatos anônimos de pacientes atendidos no Espaço Mente Serena, adaptados para preservar a privacidade.</p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="reveal bg-white/95 rounded-3xl p-7">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-500" viewBox="0 0 24 24" fill="currentColor"><path d="M9 7c-3 1-5 4-5 8v2h6v-6H6c0-2 1-3 3-4V7zm10 0c-3 1-5 4-5 8v2h6v-6h-4c0-2 1-3 3-4V7z"/></svg>
+        <p class="text-slate-700 text-sm leading-relaxed mt-4">Depois de alguns meses de terapia, consegui dormir melhor e parar de levar o trabalho para dentro de casa. Foi a primeira vez que me senti realmente ouvida.</p>
+        <p class="text-emerald-700 text-xs font-semibold mt-5 uppercase tracking-wide">Paciente de Terapia Individual</p>
+      </div>
+      <div class="reveal bg-white/95 rounded-3xl p-7">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-500" viewBox="0 0 24 24" fill="currentColor"><path d="M9 7c-3 1-5 4-5 8v2h6v-6H6c0-2 1-3 3-4V7zm10 0c-3 1-5 4-5 8v2h6v-6h-4c0-2 1-3 3-4V7z"/></svg>
+        <p class="text-slate-700 text-sm leading-relaxed mt-4">A terapia de casal nos ensinou a parar de discutir para provar quem está certo e a entender o que cada um estava sentindo de verdade.</p>
+        <p class="text-emerald-700 text-xs font-semibold mt-5 uppercase tracking-wide">Paciente de Terapia de Casal</p>
+      </div>
+      <div class="reveal bg-white/95 rounded-3xl p-7">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-500" viewBox="0 0 24 24" fill="currentColor"><path d="M9 7c-3 1-5 4-5 8v2h6v-6H6c0-2 1-3 3-4V7zm10 0c-3 1-5 4-5 8v2h6v-6h-4c0-2 1-3 3-4V7z"/></svg>
+        <p class="text-slate-700 text-sm leading-relaxed mt-4">Meu filho ficou mais tranquilo depois que começou o acompanhamento. Ele finalmente tem um espaço para falar sobre o que sente sem medo.</p>
+        <p class="text-emerald-700 text-xs font-semibold mt-5 uppercase tracking-wide">Responsável por paciente infantil</p>
+      </div>
+    </div>
+  </div>
+
+  <svg class="absolute bottom-0 left-0 w-full text-slate-900" viewBox="0 0 1440 80" preserveAspectRatio="none" style="height:60px;"><path fill="currentColor" d="M0,32L80,37.3C160,43,320,53,480,53.3C640,53,800,43,960,42.7C1120,43,1280,53,1360,58.7L1440,64L1440,80L0,80Z"></path></svg>
+</section>
+
+<!-- ============ FOOTER / AGENDAMENTO ============ -->
+<footer id="contato" class="bg-slate-900 text-slate-300">
+
+  <!-- Bloco de chamada acolhedora -->
+  <div class="dots-field-light border-b border-white/5">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center reveal">
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Ainda tem dúvidas sobre valores, horários ou formato de atendimento?</h2>
+      <p class="text-slate-400 mt-4">Fale com a gente pelo WhatsApp. Vamos esclarecer tudo com calma, sem compromisso.</p>
+      <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Tenho%20algumas%20d%C3%BAvidas%20sobre%20valores%2C%20hor%C3%A1rios%20e%20formato%20de%20atendimento."
+         target="_blank" rel="noopener"
+         class="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-900 font-semibold px-8 py-3.5 rounded-full transition-colors mt-7">
+        Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4.2 3.6-7.3 7.4-7.3 11.4a7.3 7.3 0 0 0 14.6 0C19.3 10.4 16.2 6.6 12 3z"/><path d="M12 8v11"/></svg>
+        </span>
+        <span class="font-display font-semibold text-white">Mente Serena</span>
+      </div>
+      <p class="text-slate-400 text-sm leading-relaxed mt-4">Clínica de Psicologia &amp; Desenvolvimento Humano. Um espaço para cuidar da sua mente com ética e sensibilidade.</p>
+    </div>
+
+    <div>
+      <h4 class="text-white font-semibold text-sm">Contato</h4>
+      <p class="text-slate-400 text-sm mt-3">WhatsApp</p>
+      <a href="https://wa.me/5511974121551" target="_blank" rel="noopener" class="text-emerald-400 text-sm hover:text-emerald-300">(11) 97412-1551</a>
+    </div>
+
+    <div>
+      <h4 class="text-white font-semibold text-sm">Consultório</h4>
+      <p class="text-slate-400 text-sm leading-relaxed mt-3">Rua Harmonia, 210, sala 12, Vila Madalena, São Paulo, SP</p>
+      <p class="text-slate-500 text-xs mt-2">Sala climatizada e com tratamento acústico, pensada para o seu conforto e privacidade.</p>
+      <p class="text-slate-400 text-sm mt-4">Segunda a sexta, das 8h às 20h.<br>Sábados, das 9h às 13h, mediante agendamento.</p>
+    </div>
+
+    <div>
+      <h4 class="text-white font-semibold text-sm">Aviso Ético</h4>
+      <p class="text-slate-400 text-sm leading-relaxed mt-3">Este atendimento segue o Código de Ética Profissional do Psicólogo, definido pelo Conselho Federal de Psicologia. Todas as informações compartilhadas nas sessões são tratadas com sigilo absoluto.</p>
+    </div>
+  </div>
+
+  <div class="border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>© <span id="year"></span> Espaço Mente Serena. Todos os direitos reservados.</p>
+      <a href="https://wa.me/5511974121551" target="_blank" rel="noopener" class="hover:text-slate-300 transition-colors">Site modelo por Willon Sites</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Ano dinâmico
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Menu mobile
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobilePanel = document.getElementById('mobile-panel');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  function closeMenu() {
+    mobilePanel.classList.add('hidden');
+    iconOpen.classList.remove('hidden');
+    iconClose.classList.add('hidden');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = !mobilePanel.classList.contains('hidden');
+    if (isOpen) {
+      closeMenu();
+    } else {
+      mobilePanel.classList.remove('hidden');
+      iconOpen.classList.add('hidden');
+      iconClose.classList.remove('hidden');
+      menuToggle.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // Ajusta a posição do header conforme a altura real da faixa de preview
+  function syncHeaderOffset() {
+    const ribbon = document.getElementById('preview-ribbon');
+    const header = document.getElementById('site-header');
+    if (ribbon && header) {
+      header.style.top = ribbon.offsetHeight + 'px';
+    }
+  }
+  window.addEventListener('load', syncHeaderOffset);
+  window.addEventListener('resize', syncHeaderOffset);
+
+  // Revelação suave ao rolar a página
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => observer.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+</script>
+
+</body>
+</html>
